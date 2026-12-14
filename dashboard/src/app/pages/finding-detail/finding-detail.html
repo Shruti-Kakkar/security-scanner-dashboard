@@ -1,0 +1,46 @@
+<a routerLink="/" class="back">← Back to all findings</a>
+
+@if (finding(); as f) {
+  <header class="detail-header">
+    <span class="badge badge--{{ f.severity.toLowerCase() }}">{{ f.severity }}</span>
+    <h1>{{ f.message }}</h1>
+    <p class="meta">{{ f.ruleId }} · {{ f.ruleName }} · Confidence: {{ f.confidence }}</p>
+  </header>
+
+  <section>
+    <h2>Location</h2>
+    <p class="location">{{ f.file }}, line {{ f.line }}</p>
+    <div class="code" role="region" aria-label="Code snippet" tabindex="0">
+      @for (line of f.code; track line.number) {
+        <div class="code-line" [class.highlight]="line.number === f.line">
+          <span class="line-no">{{ line.number }}</span>
+          <code class="line-text">{{ line.text }}</code>
+          @if (line.number === f.line) {
+            <span class="visually-hidden">(vulnerable line)</span>
+          }
+        </div>
+      }
+    </div>
+  </section>
+
+  @if (advice(); as text) {
+    <section>
+      <h2>How to fix</h2>
+      <p class="advice">{{ text }}</p>
+    </section>
+  }
+
+  <section>
+    <h2>References</h2>
+    <ul class="links">
+      @if (f.cweLink) {
+        <li><a [href]="f.cweLink" target="_blank" rel="noopener noreferrer">CWE-{{ f.cweId }} on cwe.mitre.org</a></li>
+      }
+      <li><a [href]="f.docsLink" target="_blank" rel="noopener noreferrer">Bandit documentation for {{ f.ruleId }}</a></li>
+    </ul>
+  </section>
+} @else if (loaded()) {
+  <p>No finding with ID {{ id() }} exists in this scan.</p>
+} @else {
+  <p>Loading…</p>
+}

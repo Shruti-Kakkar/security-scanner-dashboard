@@ -24,7 +24,7 @@
         <td class="mono">{{ f.ruleId }}</td>
         <td class="mono">{{ f.file }}</td>
         <td class="num">{{ f.line }}</td>
-        <td>{{ f.message }}</td>
+        <td><a class="issue-link" [routerLink]="['/finding', f.id]">{{ f.message }}</a></td>
       </tr>
     } @empty {
       <tr>

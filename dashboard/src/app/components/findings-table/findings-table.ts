@@ -1,5 +1,6 @@
 import { Component, computed, input, signal } from '@angular/core';
 import { Finding, Severity } from '../../models/finding';
+import { RouterLink } from '@angular/router';
 
 type SortColumn = 'severity' | 'confidence' | 'ruleId' | 'file' | 'line';
 type SortDirection = 'asc' | 'desc';
@@ -8,6 +9,7 @@ const SEVERITY_RANK: Record<Severity, number> = { HIGH: 3, MEDIUM: 2, LOW: 1 };
 
 @Component({
   selector: 'app-findings-table',
+  imports: [RouterLink],
   templateUrl: './findings-table.html',
   styleUrl: './findings-table.scss',
 })

@@ -56,32 +56,20 @@ tbody tr:hover {
   font-variant-numeric: tabular-nums;
 }
 
-.badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  padding: 0.15rem 0.55rem;
-  border-radius: 999px;
-  font-size: 0.75rem;
-  font-weight: 600;
-  color: #111827;
-  background: #f3f4f6;
-
-  &::before {
-    content: '';
-    width: 0.5rem;
-    height: 0.5rem;
-    border-radius: 50%;
-    background: var(--badge-color);
-  }
-
-  &--high { --badge-color: var(--sev-high); }
-  &--medium { --badge-color: var(--sev-medium); }
-  &--low { --badge-color: var(--sev-low); }
-}
-
 .empty {
   text-align: center;
   color: #6b7280;
   padding: 2rem;
+}
+
+.issue-link {
+  color: #1d4ed8;
+  text-decoration: none;
+
+  &:hover { text-decoration: underline; }
+
+  &:focus-visible {
+    outline: 2px solid #2563eb;
+    outline-offset: 2px;
+  }
 }
