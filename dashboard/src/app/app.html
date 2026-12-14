@@ -4,7 +4,14 @@
       <h1>Security scan results</h1>
       <p class="meta">{{ r.findings.length }} findings · scanned {{ r.generatedAt | date: 'medium' }}</p>
     </header>
-    <app-findings-table [findings]="r.findings" />
+
+    <app-filter-bar [files]="files()" [(filter)]="filter" />
+
+    <p class="result-count" aria-live="polite">
+      Showing {{ filteredFindings().length }} of {{ r.findings.length }} findings
+    </p>
+
+    <app-findings-table [findings]="filteredFindings()" />
   } @else {
     <p>Loading scan results…</p>
   }

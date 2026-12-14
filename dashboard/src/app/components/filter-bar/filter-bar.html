@@ -1,0 +1,37 @@
+<fieldset class="severity">
+  <legend>Severity</legend>
+  @for (severity of severities; track severity) {
+    <label class="check">
+      <input
+        #box
+        type="checkbox"
+        [checked]="filter().severities.includes(severity)"
+        (change)="toggleSeverity(severity, box.checked)"
+      />
+      {{ severity }}
+    </label>
+  }
+</fieldset>
+
+<label class="field">
+  <span>File</span>
+  <select #fileSelect (change)="setFile(fileSelect.value)">
+    <option value="" [selected]="filter().file === ''">All files</option>
+    @for (file of files(); track file) {
+      <option [value]="file" [selected]="filter().file === file">{{ file }}</option>
+    }
+  </select>
+</label>
+
+<label class="field search">
+  <span>Search</span>
+  <input
+    #searchBox
+    type="search"
+    placeholder="Rule, file or message"
+    [value]="filter().search"
+    (input)="setSearch(searchBox.value)"
+  />
+</label>
+
+<button type="button" class="reset" (click)="reset()">Reset</button>
