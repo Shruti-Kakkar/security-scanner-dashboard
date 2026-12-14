@@ -1,12 +1,12 @@
-@if (report(); as r) {
-  <h1>Scan from {{ r.generatedAt }}</h1>
-  <p>{{ r.findings.length }} findings</p>
-  <ul>
-    @for (f of r.findings; track f.id) {
-      <li>[{{ f.severity }}] {{ f.ruleId }} · {{ f.file }}:{{ f.line }} · {{ f.message }}</li>
-    }
-  </ul>
-} @else {
-  <p>Loading scan results…</p>
-}
+<main class="page">
+  @if (report(); as r) {
+    <header class="page-header">
+      <h1>Security scan results</h1>
+      <p class="meta">{{ r.findings.length }} findings · scanned {{ r.generatedAt | date: 'medium' }}</p>
+    </header>
+    <app-findings-table [findings]="r.findings" />
+  } @else {
+    <p>Loading scan results…</p>
+  }
+</main>
 <router-outlet />
