@@ -6,10 +6,11 @@ import { FindingsService } from './services/findings.service';
 import { DEFAULT_FILTER, FindingFilter, filterFindings, uniqueFiles } from './services/finding-filter';
 import { FindingsTable } from './components/findings-table/findings-table';
 import { FilterBar } from './components/filter-bar/filter-bar';
+import { SeveritySummary } from './components/severity-summary/severity-summary';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, FindingsTable, FilterBar, DatePipe],
+  imports: [RouterOutlet, FindingsTable, FilterBar, SeveritySummary, DatePipe],
   templateUrl: './app.html',
   styleUrl: './app.scss',
 })

@@ -7,6 +7,8 @@
 
     <app-filter-bar [files]="files()" [(filter)]="filter" />
 
+    <app-severity-summary [findings]="filteredFindings()" />
+    
     <p class="result-count" aria-live="polite">
       Showing {{ filteredFindings().length }} of {{ r.findings.length }} findings
     </p>

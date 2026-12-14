@@ -1,0 +1,55 @@
+<div class="tiles">
+  <div class="tile">
+    <span class="tile-label">Total findings</span>
+    <span class="tile-value">{{ findings().length }}</span>
+  </div>
+  @for (severity of severities; track severity) {
+    <div class="tile">
+      <span class="tile-label">
+        <span class="swatch swatch--{{ severity.toLowerCase() }}" aria-hidden="true"></span>
+        {{ label(severity) }}
+      </span>
+      <span class="tile-value">{{ counts()[severity] }}</span>
+    </div>
+  }
+</div>
+
+<figure class="chart">
+  <figcaption>
+    <span class="chart-title">Findings per file</span>
+    <ul class="legend" aria-label="Legend">
+      @for (severity of severities; track severity) {
+        <li>
+          <span class="swatch swatch--{{ severity.toLowerCase() }}" aria-hidden="true"></span>
+          {{ label(severity) }}
+        </li>
+      }
+    </ul>
+  </figcaption>
+
+  @if (fileRows().length > 0) {
+    <div class="rows">
+      @for (row of fileRows(); track row.file) {
+        <div class="row">
+          <span class="row-label">{{ row.file }}</span>
+          <div class="track">
+            <div class="bar" [style.width]="barWidth(row)" role="img" [attr.aria-label]="describe(row)">
+              @for (severity of severities; track severity) {
+                @if (row.counts[severity] > 0) {
+                  <span
+                    class="segment segment--{{ severity.toLowerCase() }}"
+                    [style.flex-grow]="row.counts[severity]"
+                    [title]="label(severity) + ': ' + row.counts[severity]"
+                  ></span>
+                }
+              }
+            </div>
+            <span class="row-total">{{ row.total }}</span>
+          </div>
+        </div>
+      }
+    </div>
+  } @else {
+    <p class="empty">No findings to chart.</p>
+  }
+</figure>

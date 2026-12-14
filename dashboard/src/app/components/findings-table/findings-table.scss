@@ -57,15 +57,27 @@ tbody tr:hover {
 }
 
 .badge {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
   padding: 0.15rem 0.55rem;
   border-radius: 999px;
   font-size: 0.75rem;
   font-weight: 600;
+  color: #111827;
+  background: #f3f4f6;
 
-  &--high { background: #fee2e2; color: #991b1b; }
-  &--medium { background: #fef3c7; color: #92400e; }
-  &--low { background: #dbeafe; color: #1e40af; }
+  &::before {
+    content: '';
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 50%;
+    background: var(--badge-color);
+  }
+
+  &--high { --badge-color: var(--sev-high); }
+  &--medium { --badge-color: var(--sev-medium); }
+  &--low { --badge-color: var(--sev-low); }
 }
 
 .empty {
